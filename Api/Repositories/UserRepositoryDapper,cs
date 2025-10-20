@@ -1,0 +1,16 @@
+using Dapper;
+using System.Data.SqlClient;
+
+public sealed class UserRepositoryDapper
+{
+    private readonly string _cs;
+    public UserRepositoryDapper(string connectionString) => _cs = connectionString;
+
+    public async Task<UserDto?> GetUserByEmailAsync(string email)
+    {
+        const string sql = @"SELECT TOP (1) UserId, Username, Email, CreatedAt
+                             FROM dbo.Users WHERE Email = @Email;";
+        await using var conn = new SqlConnection(_cs);
+        return await conn.QueryFirstOrDefaultAsync<UserDto>(sql, new { Email = email });
+    }
+}
