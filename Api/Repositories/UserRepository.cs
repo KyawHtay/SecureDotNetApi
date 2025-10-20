@@ -1,5 +1,5 @@
-using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
+using System.Data; // keep this for SqlDbType, CommandBehavior, etc.
 using System.Threading;
 using System.Threading.Tasks;
 

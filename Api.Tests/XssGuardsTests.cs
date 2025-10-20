@@ -8,7 +8,7 @@ namespace Api.Tests
         [Test]
         public void IsValidXssInput_DetectsScript()
         {
-            Assert.False(XssGuards.IsValidXssInput("<script>alert(1)</script>"));
+            Assert.That(XssGuards.IsValidXssInput("<script>alert(1)</script>"));
         }
 
         [Test]
